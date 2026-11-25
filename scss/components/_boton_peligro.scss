@@ -1,0 +1,47 @@
+@use "../abstracts" as *;
+
+@layer components {
+  .boton__peligro {
+    @include objetivo-tactil;
+    display: inline-flex;
+    gap: var(--espacio-2xs);
+    align-items: center;
+    justify-content: center;
+    padding: var(--espacio-2xs) var(--espacio-m);
+    border: 2px solid transparent;
+    border-radius: var(--radio-control);
+    background-color: var(--color-peligro);
+    color: var(--color-peligro-tenue);
+    font: inherit;
+    font-weight: 750;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+  .boton:hover {
+    background-color: var(--color-peligro-tenue);
+  }
+  .boton:focus-visible {
+    @include foco-visible;
+  }
+  .boton:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .boton--bloque {
+    inline-size: 100%;
+  }
+
+  // Variante secundaria fuera del bloque .boton para que su :hover
+  // quede en (0,2,0): .boton--secundario:hover
+}
+
+.boton__peligro--secundario {
+  border-color: var(--color-peligro);
+  background-color: transparent;
+  color: var(--color-acento);
+}
+
+.boton__peligro--secundario:hover {
+  background-color: var(--color-acento-tenue);
+}

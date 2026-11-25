@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incidencias · Pádel Mar Azul</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="cabecera__interior contenedor">
+    <a class="cabecera__marca" href="index.html">Pádel Mar Azul</a>
+    <nav class="menu" aria-label="Principal">
+      <ul class="menu__lista">
+        <li><a class="menu__enlace" href="index.html">Turnos</a></li>
+        <li><a class="menu__enlace" href="mis-turnos.html">Mis turnos</a></li>
+        <li><a class="menu__enlace" href="normas.html">Normas</a></li>
+        <li><a class="menu__enlace" href="incidencias.html">Incidencias</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" class="contenedor">
+  <h1>Comunicar una incidencia</h1>
+  <form class="formulario" action="incidencias.html" method="get">
+    <fieldset>
+      <legend>Tipo de incidencia</legend>
+      <div class="opciones-pista">
+        <label class="opcion"><input type="radio" name="incidencia" value="Estado" checked required>Estado de la pista</label>
+        <label class="opcion"><input type="radio" name="incidencia" value="Iluminación/Acceso">Iluminación o Acceso</label>
+        <label class="opcion"><input type="radio" name="incidencia" value="Reserva/Pago">Reserva o Pago</label>
+        <label class="opcion"><input type="radio" name="incidencia" value="Convivencia">Queja de convivencia</label>
+      </div>
+    </fieldset>
+
+    <div class="campo">
+      <label>Pista afectada</label>
+      <input type="text" name="afectada" id="afectadad" placeholder="Pista x">
+    </div>
+
+    <div class="campo">
+      <label for="fecha">Fecha de la incidencia</label>
+      <input type="date" name="fecha" id="fecha" value="2026-11-20" required>
+    </div>
+
+    <div class="campo">
+      <label for="descripcion">Descripcion</label>
+      <textarea name="descripcion" id="descripcion"></textarea>
+    </div>
+
+    <div class="campo">
+      <label for="mail">Email</label>
+      <input type="text" name="mail" id="mail" placeholder="email@ejemplo.com">
+    </div>
+
+    <div class="campo">
+      <label>Privacidad</label>
+      <input type="checkbox" name="privacidad" id="privacidad" required>
+    </div>
+    <button class="boton" type="submit">Enviar</button>
+  </form>
+</main>
+
+<footer class="pie">
+  <div class="pie__interior contenedor">
+    <address class="pie__datos">
+      Comunidad de Propietarios Residencial Mar Azul · CIF B-00000000<br>
+      Calle del Mar Azul, 12, Valencia<br>
+      <a href="mailto:contacto@residencial-mar-azul.example">contacto@residencial-mar-azul.example</a>
+    </address>
+    <nav aria-label="Legal">
+      <ul class="pie__enlaces">
+        <li><a href="aviso-legal.html">Aviso Legal</a></li>
+        <li><a href="privacidad.html">Privacidad</a></li>
+        <li><a href="normas.html">Normas de uso</a></li>
+      </ul>
+    </nav>
+    <p class="pie__nota"><small>Proyecto académico ficticio · DIW 0615 · 2.ºDAW</small></p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -49,6 +49,11 @@ $primitivos: (
   "error-700": #780404,
   "error-950": #2c0202,
 
+  "peligro-50": #fdfcec,
+  "peligro-300": #e5e76e,
+  "peligro-700": #767804,
+  "peligro-950": #2c2802,
+
   "aviso-50": #fdfcec,
   "aviso-300": #e5e76e,
   "aviso-700": #767804,
@@ -86,6 +91,8 @@ $tema: (
   "aviso-tenue": ("aviso-50", "aviso-950"),
   "desactivado": ("desactivado-700", "desactivado-300"),
   "desactivado-tenue": ("desactivado-50", "desactivado-950"),
+  "peligro": ("peligro-700", "peligro-300"),
+  "peligro-tenue": ("peligro-50", "peligro-950"),
   // TODO Fase 1: añade los que necesites (error, aviso, desactivado…)
 );
 
