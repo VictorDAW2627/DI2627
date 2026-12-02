@@ -390,9 +390,12 @@
     padding-inline-start: var(--espacio-l);
   }
 
-  li + li {
+/*
+Si añades este código genera un margen en todos los items de la lista menos en el primero 
+li + li {
     margin-block-start: var(--espacio-2xs);
   }
+*/
 
   hr {
     block-size: 1px;
