@@ -105,3 +105,10 @@ textarea {
 
 ## C3
 
+# Fase 3
+
+## Pregunta 1
+
+¿Por qué los breakpoints de la plantilla están en em y no en px?
+
+Respuesta: Los breakpoints están en em para que tengan en cuenta el tamaño de letra del navegador. Si el usuario aumenta el tamaño del texto, el umbral también escala y el diseño puede pasar antes a una distribución más amplia, evitando que el texto ampliado quede demasiado comprimido.
