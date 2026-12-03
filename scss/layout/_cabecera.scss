@@ -39,10 +39,30 @@
     text-decoration: none;
   }
 
-  .menu_lista {
+  /*.menu_lista {
     display: flex;
     flex-wrap: wrap;
     gap: var(--espacio-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }*/
+
+  .menu {
+    position: fixed;
+    z-index: 20;
+    inset-block-end: 0;
+    inset-inline: 0;
+    min-block-size: var(--altura-menu);
+    padding: var(--espacio-2xs);
+    border-block-start: 1px solid var(--color-borde);
+    background-color: var(--color-superficie);
+  }
+
+  .menu__lista {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--espacio-3xs);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -50,13 +70,33 @@
 
   .menu__enlace{
     @include objetivo-tactil;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    padding: var(--espacio-2xs) var(--espacio-xs);
+    justify-content: center;
+    inline-size: 100%;
+    padding: var(--espacio-2xs) var(--espacio-3xs);
     border-radius: var(--radio-control);
     color: var(--color-acento);
     font-weight: 650;
+    text-align: center;
     text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  @include desde("md"){
+    .menu {
+      position: static;
+      min-block-size: 0;
+      padding: 0;
+      border-block-start: 0;
+      background-color: transparent;
+    }
+
+    .menu__lista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--espacio-xs);
+    }
   }
 
   .menu__enlace:hover{

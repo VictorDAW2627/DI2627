@@ -112,3 +112,9 @@ textarea {
 ¿Por qué los breakpoints de la plantilla están en em y no en px?
 
 Respuesta: Los breakpoints están en em para que tengan en cuenta el tamaño de letra del navegador. Si el usuario aumenta el tamaño del texto, el umbral también escala y el diseño puede pasar antes a una distribución más amplia, evitando que el texto ampliado quede demasiado comprimido.
+
+## Pregunta 2
+
+Con Tab, el foco salta de la cabecera a la barra inferior y luego vuelve al contenido. ¿Es un problema?
+
+Respuesta: El foco sigue el orden del DOM, aunque visualmente el menú esté abajo. No es automáticamente un fallo, porque el orden es consistente y el foco es visible, pero existe una diferencia entre posición visual y orden de teclado.
