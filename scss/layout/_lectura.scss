@@ -1,0 +1,53 @@
+@use "../abstracts" as *;
+
+@layer layout {
+  .lectura {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-m);
+    align-content: start;
+    max-inline-size: none;
+  }
+
+  .lectura__titulo {
+    grid-column: 1 / -1;
+  }
+
+  .lectura__indice {
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .lectura__cuerpo {
+    grid-column: 1;
+    min-inline-size: 0;
+  }
+
+  @include desde("lg") {
+    .lectura {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      column-gap: var(--espacio-xl);
+    }
+
+    .lectura__titulo {
+      grid-column: 1 / -1;
+    }
+
+    .lectura__indice {
+      grid-column: 1;
+      position: sticky;
+      inset-block-start: var(--espacio-m);
+      align-self: start;
+    }
+
+    .lectura__cuerpo {
+      grid-column: 2;
+    }
+  }
+
+  @include desde("xl") {
+    .lectura {
+      grid-template-columns: 20rem minmax(0, 1fr);
+    }
+  }
+}
