@@ -13,14 +13,14 @@ Las dependencias (Sass y Stylelint) ya vienen dentro de la carpeta `node_modules
 npm run dev        # compila scss/ → css/estilos.css y vigila cambios
 ```
 
-Abre `guia.html` con **Live Preview** (clic derecho → *Show Preview*) o con tu navegador.
+Abre `guia.html` con **Live Preview** (clic derecho → _Show Preview_) o con tu navegador.
 Al abrir la carpeta, VS Code te propondrá las extensiones recomendadas: acéptalas.
 
-| Script | Qué hace |
-| --- | --- |
-| `npm run dev` | Compila en modo vigilancia mientras trabajas |
-| `npm run build` | Compila una vez |
-| `npm run lint` | Revisa el SCSS con las reglas del proyecto |
+| Script          | Qué hace                                                             |
+| --------------- | -------------------------------------------------------------------- |
+| `npm run dev`   | Compila en modo vigilancia mientras trabajas                         |
+| `npm run build` | Compila una vez                                                      |
+| `npm run lint`  | Revisa el SCSS con las reglas del proyecto                           |
 | `npm run check` | `build` + `lint`. **Debe terminar sin errores antes de cada commit** |
 
 ## Estructura
@@ -48,7 +48,7 @@ docs/                  Ficha de caso, decisiones de diseño, registro de licenci
 
 ## Ruta A · Vengo de Figma
 
-1. En Figma, abre el panel de **Variables** (*Local variables*).
+1. En Figma, abre el panel de **Variables** (_Local variables_).
 2. Copia cada color a `$primitivos` y cada alias a `$tema` en `scss/abstracts/_tokens.scss`.
 3. Copia tamaños de texto, espaciados y radios **en px**: la plantilla los convierte a rem.
 4. No copies código de plugins de Figma: genera posiciones absolutas y medidas fijas.
@@ -56,3 +56,20 @@ docs/                  Ficha de caso, decisiones de diseño, registro de licenci
 ## Commits
 
 Un commit al final de cada sesión: `S01: tokens de color del caso 07`.
+
+## Mediciones de `<main>`
+
+El porcentaje se calcula con el viewport indicado, sin hacer scroll, usando el script de medición del enunciado.
+
+| Página            | Viewport   | Porcentaje de `<main>` | Captura                                     |
+| ----------------- | ---------- | ---------------------: | ------------------------------------------- |
+| Turnos            | 390 × 844  |                  84.4% | ![index390x844.png](docs/index390x844.png)   |
+| Turnos            | 768 × 1024 |                  87.9% | ![index768x1024](docs/index768x1024.png)     |
+| Turnos            | 1440 × 900 |                  75.5% | ![index1440x900](docs/index1440x900.png)     |
+| Confirmar reserva | 390 × 844  |                  84.4% | ![reserva390x844](docs/reserva390x844.png)   |
+| Confirmar reserva | 768 × 1024 |                  87.9% | ![reserva768x1024](docs/reserva768x1024.png) |
+| Confirmar reserva | 1440 × 900 |                  75.5% | ![reserva1440x900](docs/reserva1440x900.png) |
+
+### Nota sobre la barra inferior
+
+En móvil, la barra fija inferior ocupa parte de la ventana y el script anterior la cuenta como superficie visible. Por tanto, el porcentaje geométrico de `<main>` puede ser mayor que el espacio realmente utilizable. Para estimar el área útil, resta del alto visible el alto de la barra inferior y vuelve a calcular el porcentaje con ese alto reducido. Indica aquí el resultado y el criterio utilizado.
