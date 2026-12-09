@@ -62,3 +62,24 @@ Los estados no dependen únicamente del color: también se utilizan bordes, camb
 Se ha elegido la ruta de diseño directamente en código, utilizando Sass y CSS propio. Esta combinación permite organizar los estilos en módulos, reutilizar tokens, mantener los temas y controlar la cascada mediante capas. Además, evita depender de un framework externo y permite que el diseño coincida directamente con la implementación final.
 
 Se descarta Figma y Penpot para esta fase porque no es necesario mantener un prototipo separado. También se descarta utilizar Bootstrap o Tailwind porque se busca construir un sistema de diseño propio y controlar sus componentes y estilos.
+
+
+## 6. Decisiones por dispositivo (Fase 3)
+
+### Navegación
+
+En móvil se coloca el menú principal en una barra fija inferior porque los enlaces quedan más cerca del pulgar y son más cómodos de alcanzar con una sola mano. Desde el breakpoint `md`, el menú vuelve a la cabecera porque hay más espacio horizontal y la navegación superior es un patrón conocido en escritorio.
+
+Se mantiene un único elemento `<nav>` en el HTML. El orden de foco del teclado sigue el orden del DOM: primero la marca, después los enlaces del menú y finalmente el contenido. Aunque en móvil el menú se representa visualmente abajo, no se duplica ni se altera su orden semántico. Es importante comprobar que el foco siempre sea visible y que la barra no tape contenido.
+
+### Confirmación de reserva
+
+En móvil el resumen aparece encima del formulario porque permite revisar primero los datos del turno y después completar la información. En escritorio se coloca a la derecha y se mantiene con `position: sticky`, mientras el formulario ocupa la columna izquierda, que necesita más espacio para sus controles.
+
+### Rejilla de turnos
+
+La lista de turnos utiliza `auto-fill` y `minmax()` porque el número de columnas depende del espacio disponible y del ancho mínimo legible de cada tarjeta. No necesita breakpoints: CSS Grid crea automáticamente tantas columnas como caben y adapta la distribución cuando cambia el ancho.
+
+### Alternativa descartada
+
+Se valoró utilizar un menú desplegable tipo hamburguesa en móvil. Se descartó porque obliga a realizar una acción adicional para descubrir los enlaces y puede ocultar opciones importantes. La barra inferior mantiene visibles las secciones principales y facilita el acceso táctil. Se conserva un único `<nav>` para no duplicar enlaces ni crear dos órdenes de teclado diferentes.
