@@ -251,7 +251,7 @@
     z-index: 10;
     inset-block-start: 0;
     inset-inline-start: 0;
-    padding: var(--espacio-xs) var(--espacios-s);
+    padding: var(--espacio-xs) var(--espacio-s);
     transform: translateY(-150%);
     border-radius: var(--radio-control);
     background-color: var(--color-superficie);
@@ -503,6 +503,45 @@
     overflow-x: auto;
     border: 1px solid var(--color-borde);
     border-radius: var(--radio-control);
+  }
+}
+@layer layout {
+  .reserva {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-m);
+    align-content: start;
+  }
+  .reserva__titulo {
+    grid-column: 1/-1;
+  }
+  .reserva__resumen {
+    grid-column: 1;
+  }
+  .reserva__formulario {
+    grid-column: 1;
+    inline-size: 100%;
+    max-inline-size: none;
+  }
+  @media (min-width: 64em) {
+    .reserva {
+      grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+      column-gap: var(--espacio-xl);
+    }
+    .reserva__titulo {
+      grid-column: 1/-1;
+    }
+    .reserva__formulario {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .reserva__resumen {
+      grid-column: 2;
+      grid-row: 2;
+      position: sticky;
+      inset-block-start: var(--espacio-m);
+      align-self: start;
+    }
   }
 }
 @layer components {

@@ -23,29 +23,47 @@
   </div>
 </header>
 
-<main id="contenido" class="contenedor">
-  <h1>Confirmar reservas</h1>
-  <p>Revisa los datos del turno antes de continuar</p>
-  <form action="justificante.html" class="formulario" method="get">
-    <section class="resumen" aria-labelledby="resumen-titulo">
-      <h2 id="resumen-titulo">Resumen del turno</h2>
-      <dl class="datos-reserva">
-        <div><dt>Fecha</dt><dd>Viernes, 20 de noviembre de 2026</dd></div>
-        <div><dt>Horario</dt><dd>09:00-10:15 (75 minutos)</dd></div>
-        <div><dt>Pista</dt><dd>Pista 1</dd></div>
-        <div><dt>Vivienda</dt><dd>Bloque B, 2.º A</dd></div>
-      </dl>
-    </section>
+
+<main id="contenido" class="contenedor reserva">
+  <h1 class="reserva__titulo">Confirmar reservas</h1>
+
+  <section class="resumen reserva__resumen" aria-labelledby="resumen-titulo">
+    <h2 id="resumen-titulo">Resumen del turno</h2>
+    <dl class="datos-reserva">
+      <div>
+        <dt>Fecha</dt>
+        <dd>Viernes, 20 de noviembre de 2026</dd>
+      </div>
+      <div>
+        <dt>Horario</dt>
+        <dd>09:00-10:15 (75 minutos)</dd>
+      </div>
+      <div>
+        <dt>Pista</dt>
+        <dd>Pista 1</dd>
+      </div>
+      <div>
+        <dt>Vivienda</dt>
+        <dd>Bloque B, 2.º A</dd>
+      </div>
+    </dl>
+  </section>
+
+  <form action="justificante.html" class="formulario reserva__formulario" method="get">
+    <p>Revisa los datos del turno antes de continuar</p>
+
     <fieldset class="invitados">
       <legend>¿Cuántos invitados no residentes traerás?</legend>
       <p>La tarifa es de 2€ por invitado, con un máximo de 3</p>
+
       <div class="invitados__grupo">
-        <label class=""><input type="radio" name="invitados" value="0"> 0</label>
-        <label class=""><input type="radio" name="invitados" value="1"> 1</label>
-        <label class=""><input type="radio" name="invitados" value="2"> 2</label>
-        <label class=""><input type="radio" name="invitados" value="3"> 3</label>
+        <label><input type="radio" name="invitados" value="0"> 0</label>
+        <label><input type="radio" name="invitados" value="1"> 1</label>
+        <label><input type="radio" name="invitados" value="2"> 2</label>
+        <label><input type="radio" name="invitados" value="3"> 3</label>
       </div>
     </fieldset>
+
     <section class="aviso" aria-labelledby="aviso-titulo">
       <h2 class="aviso__titulo" id="aviso-titulo">Pago de invitados mediante Bizum</h2>
       <p>Importe del ejemplo: <strong>4,00€</strong> (2 invitados x 2€)</p>
@@ -53,12 +71,18 @@
       <p>Realiza el pago antes de comenzar el turno. En el concepto indica:</p>
       <p><code class="aviso__concepto">PADEL BloqueB2.ºA 20-11</code></p>
     </section>
+
     <div class="campo campo-aceptacion">
-      <label class="aceptacion"><input type="checkbox" name="acepta-norma" value="si" required>He leído y acepto las <a href="normas.html">normas de uso</a> de las pistas</label>
+      <label class="aceptacion">
+        <input type="checkbox" name="acepta-norma" value="si" required>
+        He leído y acepto las <a href="normas.html">normas de uso</a> de las pistas
+      </label>
     </div>
+
     <button class="boton" type="submit">Confirmar reserva</button>
   </form>
 </main>
+
 
 <footer class="pie">
   <div class="pie__interior contenedor">
