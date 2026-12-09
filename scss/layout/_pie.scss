@@ -17,6 +17,7 @@
   .pie__datos {
     color: var(--color-texto-suave);
     font-style: normal;
+    overflow-wrap: anywhere;
   }
 
   .pie__enlaces {

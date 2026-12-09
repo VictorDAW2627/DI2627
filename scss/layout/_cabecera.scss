@@ -6,7 +6,7 @@
     z-index: 10;
     inset-block-start: 0;
     inset-inline-start: 0;
-    padding: var(--espacio-xs) var(--espacios-s);
+    padding: var(--espacio-xs) var(--espacio-s);
     transform: translateY(-150%);
     border-radius: var(--radio-control);
     background-color: var(--color-superficie);
@@ -53,11 +53,12 @@
     z-index: 20;
     inset-block-end: 0;
     inset-inline: 0;
+    box-sizing: border-box;
     min-block-size: var(--altura-menu);
     padding: var(--espacio-2xs);
     border-block-start: 1px solid var(--color-borde);
     background-color: var(--color-superficie);
-  }
+}
 
   .menu__lista {
     display: grid;

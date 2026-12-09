@@ -1,14 +1,23 @@
+
 @use "../abstracts" as *;
 
-@layer layout{
+@layer layout {
   .pagina {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
+    min-inline-size: 0;
     min-block-size: 100dvh;
+
     --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+
     padding-block-end: var(--altura-menu);
 
-    @include desde("md"){
+    > * {
+      min-inline-size: 0;
+    }
+
+    @include desde("md") {
       padding-block-end: 0;
     }
   }

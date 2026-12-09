@@ -235,12 +235,13 @@
 }
 @layer layout {
   .contenedor {
-    inline-size: min(100% - 2 * var(--espacio-s), 75rem);
+    inline-size: calc(100% - var(--espacio-s) - var(--espacio-s));
+    max-inline-size: 75rem;
     margin-inline: auto;
   }
   @media (min-width: 64em) {
     .contenedor {
-      inline-size: min(100% - 2 * var(--espacio-xl), 75rem);
+      inline-size: calc(100% - var(--espacio-xl) - var(--espacio-xl));
     }
   }
 }
@@ -292,6 +293,7 @@
     z-index: 20;
     inset-block-end: 0;
     inset-inline: 0;
+    box-sizing: border-box;
     min-block-size: var(--altura-menu);
     padding: var(--espacio-2xs);
     border-block-start: 1px solid var(--color-borde);
@@ -360,6 +362,7 @@
   .pie__datos {
     color: var(--color-texto-suave);
     font-style: normal;
+    overflow-wrap: anywhere;
   }
   .pie__enlaces {
     display: flex;
@@ -376,12 +379,11 @@
 }
 @layer layout {
   .hueco {
-    max-inline-size: none;
     min-block-size: 8rem;
     padding: var(--espacio-l);
     border: 2px dashed var(--color-borde-control);
     border-radius: var(--radio-tarjeta);
-    background-color: var(--color-superficies);
+    background-color: var(--color-superficie);
     color: var(--color-texto-suave);
   }
 }
@@ -467,11 +469,6 @@
   .lectura section {
     margin-block: var(--espacio-xl);
   }
-  .tabla_desplazable {
-    overflow-x: auto;
-    border: 1px solid var(--color-borde);
-    border-radius: var(--radio-control);
-  }
   .tabla-reservas {
     min-inline-size: 38rem;
   }
@@ -482,15 +479,30 @@
 @layer layout {
   .pagina {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
+    min-inline-size: 0;
     min-block-size: 100dvh;
     --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
     padding-block-end: var(--altura-menu);
+  }
+  .pagina > * {
+    min-inline-size: 0;
   }
   @media (min-width: 48em) {
     .pagina {
       padding-block-end: 0;
     }
+  }
+}
+@layer layout {
+  .desplazable {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    overflow-x: auto;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-control);
   }
 }
 @layer components {
