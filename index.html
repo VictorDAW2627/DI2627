@@ -38,15 +38,11 @@
       </p>
       <form class="formulario" action="reserva.html" method="get">
         <div class="campo">
-          <label for="fecha">Fecha de la reserva</label>
-          <input
-            type="date"
-            name="fecha"
-            id="fecha"
-            value="2026-11-20"
-            required
-          />
+          <label for="fecha">Fecha</label>
+          <input id="fecha" name="fecha" type="date" required />
+          <p class="campo__error">⚠ Elige una fecha para ver los turnos.</p>
         </div>
+
         <fieldset>
           <legend>Elige una pista</legend>
           <div class="opciones-pista">

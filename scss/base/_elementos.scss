@@ -121,8 +121,8 @@
     color: var(--color-texto);
   }
 
-  input[type="radio"],
-  input[type="checkbox"] {
+  input:where([type="radio"]),
+  input:where([type="checkbox"]) {
     @include objetivo-tactil;
     inline-size: 1.25rem;
     block-size: 1.25rem;
@@ -138,10 +138,6 @@
 
   a:hover {
     text-decoration-thickness: 2px;
-  }
-
-  :focus-visible {
-    @include foco-visible;
   }
 
   code {

@@ -109,7 +109,8 @@
   }
 
   .invitados__opcion:has(:focus-visible) {
-    @include foco-visible;
+    outline: 3px solid var(--color-acento);
+    outline-offset: 2px;
   }
 
   .aviso {

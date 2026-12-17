@@ -37,9 +37,12 @@
     @include foco-visible;
   }
   .boton:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
+  border-style: dashed;
+  background-color: var(--color-superficie);
+  color: var(--color-texto-suave);
+  cursor: not-allowed;
+}
+
   .boton--bloque {
     inline-size: 100%;
   }
