@@ -1,0 +1,27 @@
+$invitados-max: 3;
+
+@layer components {
+  .reserva__formulario:has(:where([name="invitados"]
+  [value="0"]:checked)) .aviso {
+    display: none;
+  }
+
+  .reserva__formulario .aviso__total {
+    display: none;
+  }
+
+  @for $n from 1 through $invitados-max {
+    .reserva__formulario:has(:where([name="invitados"][value="#{$n}"]:checked)) .aviso__total--#{$n} {
+      display: inline;
+    }
+  }
+}
+
+/*Preguntas
+¿Qué genera el @for en css/estilos.css?
+Genera 3 reglas casi idénticas, una por cada valor de $n (1, 2 y 3),
+mostrando .aviso__total--1, .aviso__total--2 o .aviso__total--3 según el
+radio marcado
+
+¿Qué tendrías que cambiar si tu ficha tiene un máximo de 2 invitados?
+Solo cambiar $invitados-max: 2; (y dejar 2 <output> en reserva.html)*/

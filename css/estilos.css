@@ -1,3 +1,4 @@
+@charset "UTF-8";
 @layer reset, tokens, base, layout, components, utilities;
 @layer tokens {
   :root {
@@ -876,6 +877,31 @@
     display: block;
   }
 }
+@layer components {
+  .reserva__formulario:has(:where([name=invitados] [value="0"]:checked)) .aviso {
+    display: none;
+  }
+  .reserva__formulario .aviso__total {
+    display: none;
+  }
+  .reserva__formulario:has(:where([name=invitados][value="1"]:checked)) .aviso__total--1 {
+    display: inline;
+  }
+  .reserva__formulario:has(:where([name=invitados][value="2"]:checked)) .aviso__total--2 {
+    display: inline;
+  }
+  .reserva__formulario:has(:where([name=invitados][value="3"]:checked)) .aviso__total--3 {
+    display: inline;
+  }
+}
+/*Preguntas
+¿Qué genera el @for en css/estilos.css?
+Genera 3 reglas casi idénticas, una por cada valor de $n (1, 2 y 3),
+mostrando .aviso__total--1, .aviso__total--2 o .aviso__total--3 según el
+radio marcado
+
+¿Qué tendrías que cambiar si tu ficha tiene un máximo de 2 invitados?
+Solo cambiar $invitados-max: 2; (y dejar 2 <output> en reserva.html)*/
 @layer utilities {
   .visualmente-oculto {
     position: absolute !important;
