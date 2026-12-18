@@ -73,3 +73,33 @@ El porcentaje se calcula con el viewport indicado, sin hacer scroll, usando el s
 ### Nota sobre la barra inferior
 
 En móvil, la barra fija inferior ocupa parte de la ventana y el script anterior la cuenta como superficie visible. Por tanto, el porcentaje geométrico de `<main>` puede ser mayor que el espacio realmente utilizable. Para estimar el área útil, resta del alto visible el alto de la barra inferior y vuelve a calcular el porcentaje con ese alto reducido. Indica aquí el resultado y el criterio utilizado.
+
+## Fase 4
+
+### Paso 4.1
+
+Selector A: .reserva__formulario:has([name="invitados"][value="0"]:checked) .aviso
+
+`.reserva__formulario`: (0,1,0)
+
+`:has([name="invitados"][value="0"]:checked)`: :has() toma el peso de su argumento → [name] (0,1,0) + [value] (0,1,0) + :checked (0,1,0) = (0,3,0)
+
+`.aviso`: (0,1,0)
+
+Total: (0,5,0) → Stylelint lo rechaza porque supera el límite máximo (0,2,0).
+
+Selector B: .reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso
+
+`.reserva__formulario`: (0,1,0)
+
+`:has(:where(...))`: :where() siempre suma (0,0,0)
+
+`.aviso`: (0,1,0)
+
+Total: (0,2,0) → Stylelint lo acepta.
+
+
+### Paso 4.2
+Experimento de capa: Al mover la regla que oculta .aviso a scss/layout/_reserva.scss dentro de @layer layout y marcar 0 invitados el aviso no se oculta, porque la capa components va después de layout en _capas.scss y gana aunque tenga menor especificidad.
+
+Experimento de orden: En _aviso.scss, al poner el bucle @for antes de .reserva__formulario .aviso__total y marcae 2 invitados no se ve ningún importe. Ambas reglas están en la misma capa (components) y tienen la misma especificidad ((0,2,0)), así que gana la que aparece más tarde en el archivo.
