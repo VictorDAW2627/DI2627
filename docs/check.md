@@ -118,3 +118,7 @@ Respuesta: Los breakpoints están en em para que tengan en cuenta el tamaño de 
 Con Tab, el foco salta de la cabecera a la barra inferior y luego vuelve al contenido. ¿Es un problema?
 
 Respuesta: El foco sigue el orden del DOM, aunque visualmente el menú esté abajo. No es automáticamente un fallo, porque el orden es consistente y el foco es visible, pero existe una diferencia entre posición visual y orden de teclado.
+
+# Anotación
+
+Yo empece las fases 3 y 4 desde la correción que enviaste y solo tengo una rama (main).

@@ -942,6 +942,21 @@ Solo cambiar $invitados-max: 2; (y dejar 2 <output> en reserva.html)*/
     outline-offset: 2px;
   }
 }
+@layer components {
+  .ocupacion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-3xs);
+    min-inline-size: 10ch;
+  }
+  .ocupacion::before {
+    content: "";
+    block-size: var(--espacio-s);
+    border: 1px solid var(--radio-control);
+    border-radius: var(--radio-control);
+    background: linear-gradient(to right, var(--color-acento) var(--ocupacion, 0%), var(--color-superficie) var(--ocupacion, 0%));
+  }
+}
 @page {
   size: A4;
   margin: 15mm;
