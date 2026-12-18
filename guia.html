@@ -20,14 +20,18 @@
       <p><strong>Pádel Mar Azul</strong> · Guía de estilo</p>
 
       <!-- Selector de tema sin JavaScript: lo lee :root:has() en tokens/_index.scss -->
-      <fieldset class="selector-tema">
-        <legend>Tema</legend>
-        <label
+      <fieldset class="tema">
+        <legend class="tema__titulo">Tema</legend>
+        <label class="tema__opcion"
           ><input type="radio" name="tema" value="sistema" checked />
           Sistema</label
         >
-        <label><input type="radio" name="tema" value="claro" /> Claro</label>
-        <label><input type="radio" name="tema" value="oscuro" /> Oscuro</label>
+        <label class="tema__opcion"
+          ><input type="radio" name="tema" value="claro" /> Claro</label
+        >
+        <label class="tema__opcion"
+          ><input type="radio" name="tema" value="oscuro" /> Oscuro</label
+        >
       </fieldset>
     </header>
 
@@ -390,9 +394,18 @@
           botón <code>:hov</code> fuerza cada estado.
         </p>
         <div class="guia__fila">
-          <button class="boton__peligro" type="button">Confirmar reserva</button>
-          <button class="boton__peligro boton__peligro--secundario" type="button">Volver</button>
-          <button class="boton__peligro" type="button" disabled>Desactivado</button>
+          <button class="boton__peligro" type="button">
+            Confirmar reserva
+          </button>
+          <button
+            class="boton__peligro boton__peligro--secundario"
+            type="button"
+          >
+            Volver
+          </button>
+          <button class="boton__peligro" type="button" disabled>
+            Desactivado
+          </button>
         </div>
 
         <h3>Tarjeta de turno</h3>

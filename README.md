@@ -103,3 +103,7 @@ Total: (0,2,0) → Stylelint lo acepta.
 Experimento de capa: Al mover la regla que oculta .aviso a scss/layout/_reserva.scss dentro de @layer layout y marcar 0 invitados el aviso no se oculta, porque la capa components va después de layout en _capas.scss y gana aunque tenga menor especificidad.
 
 Experimento de orden: En _aviso.scss, al poner el bucle @for antes de .reserva__formulario .aviso__total y marcae 2 invitados no se ve ningún importe. Ambas reglas están en la misma capa (components) y tienen la misma especificidad ((0,2,0)), así que gana la que aparece más tarde en el archivo.
+
+
+### Paso 5
+Para pensar (heurística de Nielsen): al cambiar de página sin JS ni servidor, el tema vuelve a Sistema. Se resiente la heurística de Consistencia y estándares (o Control y libertad del usuario, ya que pierde su elección). Sistema es el valor por defecto correcto porque respeta la preferencia configurada por la persona en su dispositivo desde el primer momento.
