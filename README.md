@@ -107,3 +107,9 @@ Experimento de orden: En _aviso.scss, al poner el bucle @for antes de .reserva__
 
 ### Paso 5
 Para pensar (heurística de Nielsen): al cambiar de página sin JS ni servidor, el tema vuelve a Sistema. Se resiente la heurística de Consistencia y estándares (o Control y libertad del usuario, ya que pierde su elección). Sistema es el valor por defecto correcto porque respeta la preferencia configurada por la persona en su dispositivo desde el primer momento.
+
+
+### Paso 8
+Impresión frente a tema oscuro: Con Oscuro marcado, :where(:root:has([name="tema"][value="oscuro"]:checked)) está en la capa tokens, mientras que :root { color-scheme: light; ... } en _impresion.scss está en la capa impresion. Como impresion se declara después de tokens en _capas.scss, el papel siempre sale en claro.
+
+Estilos en línea: Como pasa un dato dinámico por fila, no un estilo fijo se permite la etiqueta style. Escribir style="width: 75%; background: ..." mezclaría presentación en el HTML, dificultaría el mantenimiento y rompería el sistema de tokens y temas.

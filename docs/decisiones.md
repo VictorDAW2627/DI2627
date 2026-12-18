@@ -83,3 +83,13 @@ La lista de turnos utiliza `auto-fill` y `minmax()` porque el número de columna
 ### Alternativa descartada
 
 Se valoró utilizar un menú desplegable tipo hamburguesa en móvil. Se descartó porque obliga a realizar una acción adicional para descubrir los enlaces y puede ocultar opciones importantes. La barra inferior mantiene visibles las secciones principales y facilita el acceso táctil. Se conserva un único `<nav>` para no duplicar enlaces ni crear dos órdenes de teclado diferentes.
+
+## Fase 4
+
+El único atributo `style` permitido en las páginas del proyecto es `style="--ocupacion: 75%"` (y, en su caso, las muestras de color de la guía), porque actúa como canal de **datos** del dominio —cuántas plazas están cubiertas en cada fila de `mis-turnos.html`—, no como definición de aspecto visual[cite: 2, 14]. La regla de presentación (rejilla, altura, borde, `linear-gradient()` con `--color-acento` y `--color-superficie`, y respaldo `var(--ocupacion, 0%)`) sigue viviendo en `scss/components/_ocupacion.scss`, dentro de su capa y respetando la escala y los tokens del tema[cite: 14].
+
+Escribir `style="width: 75%; background: ..."` (o `style="width: 75% background: ..."`, que además es CSS inválido por falta de separador) tendría varios problemas:
+
+- **Rompe el sistema de diseño y el tema:** fija colores y dimensiones de espaldas a `_tokens.scss` y a `prefers-color-scheme` / selector de tema, por lo que no se adaptan a Claro, Oscuro ni a la hoja de impresión (`_impresion.scss`)[cite: 2, 11, 12, 13].
+- **Choca con la cascada y dificulta el mantenimiento:** un `style` en línea tiene máxima prioridad frente a las hojas de estilo normales (salvo `!important`), oculta la lógica visual en el HTML y obliga a editar plantilla por plantilla en lugar de un parcial[cite: 2, 14].
+- **Peor degradación y accesibilidad:** acopla el porcentaje a una propiedad de maquetación concreta en vez de exponer una Custom Property semántica que el CSS pueda interpretar o ignorar de forma segura si falta el dato[cite: 14].
